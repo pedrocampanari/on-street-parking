@@ -13,9 +13,9 @@ void clear_buffer() {
     while ((c = fgetc(stdin)) != '\n' && c != EOF) {};
 }
 void list_options() {
-    printf("\t1. Estacionamento de Veículo\n"); 
+    printf("\n\t1. Estacionamento de Veículo\n"); 
     printf("\t2. Saída de Veículo\n"); 
     printf("\t3. Encerrar programa\n"); 
-    printf("\tDigite uma opção: "); 
+    printf("\nDigite uma opção: "); 
 }
 

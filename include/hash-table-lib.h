@@ -2,9 +2,4 @@
 #define HASH_TABLE_H
 
 
-
-
-
-
-
 #endif

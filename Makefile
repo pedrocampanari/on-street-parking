@@ -30,10 +30,11 @@ exec:
 	$(CC) $(ARGS) $(APPS)/$(MAIN).c  -I $(INC) $(OBJ)/*.o -o $(BIN)/$(EXEC_NAME)
 	
 run:
-	$(BIN)/$(EXEC_NAME)
+	clear
+	@$(BIN)/$(EXEC_NAME)
 
 run_debug: 
-	gdb $(DEBUG)/$(EXEC_NAME)_debug
+	gdb $(DEBUG)/$(EXEC_NAME)-debug
 
 clean: 
 	@echo "Limpando diret'orios!"

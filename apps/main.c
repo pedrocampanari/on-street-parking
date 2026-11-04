@@ -1,30 +1,32 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "on-parking-street-lib.h"
 
 int main(){
-    int opt;
+    char opt;
     do {
         list_options();
         scanf(" %c", &opt);
         clear_buffer();
 
-        switch(opt - 48) {
+        switch(atoi(&opt)) {
             case 1: {  
+                printf("Voce escolheu estacionar!\n");
                 break;
             }
             case 2: {
+                printf("Voce escolheu sair da vaga!\n");
                 break;
             }
             case 3: {
-                printf("\n\tVocê escolheu encerrar o programa!");
-                printf("\n\tLiberando memória ...\n");
+                printf("Você escolheu encerrar o programa!\n");
+                printf("Liberando memória ...\n");
                 free_up_memory();
 
                 return 0;
             }
-
             default: {
-                    printf("A opção %c não é válida!\n", opt);
+                    printf("\nA opção %c não é válida!\n", opt);
                 }
         }
 
