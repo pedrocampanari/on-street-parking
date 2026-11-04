@@ -15,7 +15,7 @@ EXEC_NAME = on-parking-street
 
 
 CC = gcc
-ARGS = -Wall -Wextra -pedantic
+ARGS = -Wall -Wextra -pedantic 
 
 all: clean tads exec debug
 
