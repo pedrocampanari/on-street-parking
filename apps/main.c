@@ -4,6 +4,7 @@
 
 int main(){
     char opt;
+    start_application();
     do {
         list_options();
         scanf(" %c", &opt);
@@ -12,6 +13,7 @@ int main(){
         switch(atoi(&opt)) {
             case 1: {  
                 printf("Voce escolheu estacionar!\n");
+                park_vehicle();
                 break;
             }
             case 2: {
@@ -29,6 +31,7 @@ int main(){
                     printf("\nA opção %c não é válida!\n", opt);
                 }
         }
+
 
     } while ((opt - 48)!= 3); 
     return 0;

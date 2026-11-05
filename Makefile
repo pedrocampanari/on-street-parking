@@ -43,4 +43,4 @@ clean:
 
 debug:
 	@echo "\nGerando executaveis de depuracao!"
-	$(CC) -g $(ARGS) $(APPS)/$(MAIN).c $(SRC)/$(HTL).c $(SRC)/$(RBTL).c  -I $(INC) $(OBJ)/*.o -o $(DEBUG)/$(EXEC_NAME)-debug
+	$(CC) -g $(ARGS) $(APPS)/$(MAIN).c $(SRC)/$(HTL).c $(SRC)/$(RBTL).c $(SRC)/$(OPSL).c  -I $(INC) -o $(DEBUG)/$(EXEC_NAME)-debug
