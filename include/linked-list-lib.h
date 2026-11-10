@@ -1,11 +1,11 @@
 #ifndef LINKED_LIST_H
 #define LINKED_LIST_H
 
-typedef struct Node list;
-list * create_ll();
-list * search(int k);
+typedef struct list List;
+List * create_ll();
+List * search(int k);
 
-void delete_one_ll(list * l, int k);
-void free_ll(list * l);
+void delete_one_ll(List * l, int k);
+void free_ll(List * l);
 
 #endif

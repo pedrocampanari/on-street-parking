@@ -1,14 +1,19 @@
 #include "linked-list-lib.h"
 #include <stdlib.h> 
 
-typedef struct Node {
-    int id;
-    list * next;
-} list;
+typedef struct node {
+    int ID;
+    struct node * next;
+} Node;
 
-list * create_ll() {
-    list * l = NULL; 
-    l = (list*) malloc(sizeof(list));
+typedef struct list {
+    Node start;
+    int size;
+} List;
+
+List * create_ll() {
+    List * l = NULL; 
+    l = (List*) malloc(sizeof(List));
 
     if (l == NULL) {    
         return NULL;
@@ -16,14 +21,14 @@ list * create_ll() {
     return l;
 }
 
-void add_ll(list * l) {
+void add_ll(List * l) {
 
 }
 
 
-list * search(int k);
+List * search(int k);
 
-void delete_one_ll(list * l, int k);
-void free_ll(list * l) {
+void delete_one_ll(List * l, int k);
+void free_ll(List * l) {
 
 }

@@ -20,8 +20,8 @@ void park_vehicle() {
     //Condicao de primeira alocacao
     if (available_parking_spaces == NULL && sections_of_the_road == NULL) {
 
-        available_parking_spaces = (Tree*) malloc(sizeof(Tree *));
-        sections_of_the_road = (Tree*) malloc(sizeof(Tree *));
+        available_parking_spaces = create_tree();
+        sections_of_the_road = create_tree();
 
         if (available_parking_spaces == NULL) {
             printf("ERR: falha ao alocar arvore 'avaliable_parking_spaces'\n");
