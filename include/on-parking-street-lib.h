@@ -1,7 +1,6 @@
 #ifndef ON_PARKING_STREET_H
 #define ON_PARKING_STREET_H
 
-typedef struct Vehicle Vehicle;
 
 extern void park_vehicle();
 extern void clear_buffer();

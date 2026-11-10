@@ -1,44 +1,19 @@
 #include "hash-table-lib.h"
 #include "red-black-tree-lib.h"
 #include "on-parking-street-lib.h"
+#include "structures-lib.h"
 #include <stdio.h>
 #include <stdlib.h>
-#include <time.h> 
 
 
-typedef enum vehicle_type { CAR, SUV, TRUCK, VAN, PICKUP } vehicle_type;
 
-typedef struct Vehicle {
-    int id;
-    vehicle_type type;
-    float size; 
-} Vehicle;
 
 float track_length;
 Tree * available_parking_spaces = NULL;
 Tree * sections_of_the_road = NULL;
 
 
-Vehicle create_vehicle_menu() {
-    srand(time(NULL));
-    Vehicle v;
-    int id = (rand() % 900000) + 100000;
 
-
-    // Construindo menu 
-    v.id = id;
-    
-    v.type = CAR;
- 
-    v.size = 2.3;
-
-    printf("\n\tDADOS DO VEÍCULO:\n");
-    printf("\tID: %d", id);
-    printf("\tTIPO: %s\n", (v.type == 0)?"CAR":(v.type == 1)?"SUV":(v.type == 2)?"TRUCK":(v.type == 3)?"VAN":"PICKUP");
-    printf("\tTAMANHO: %.2f\n", v.size);
-
-    return v;
-}
 
 
 void park_vehicle() {
@@ -59,8 +34,6 @@ void park_vehicle() {
     }
 
     Vehicle v = create_vehicle_menu();
-
-
 
 
 }

@@ -5,10 +5,18 @@ INC = ./include/
 SRC = ./src
 DEBUG = $(SRC)/debug
 
-
+LLL = linked-list-lib
 HTL = hash-table-lib
 RBTL = red-black-tree-lib
 OPSL = on-parking-street-lib
+SL = structures-lib
+
+_IL = integration-lib
+_LLL = $(SRC)/$(HTL)
+_HTL = $(SRC)/$(HTL)
+_RBTL = $(SRC)/$(RBTL)
+_OPSL = $(SRC)/$(_IL)
+_SL = $(SRC)/$(_IL)
 
 MAIN = main
 EXEC_NAME = on-parking-street
@@ -21,9 +29,12 @@ all: clean tads exec debug
 
 tads:
 	@echo "\nGerando tads!"
-	$(CC) $(ARGS) -c $(SRC)/$(HTL).c  -I $(INC) -o $(OBJ)/$(HTL).o
-	$(CC) $(ARGS) -c $(SRC)/$(RBTL).c  -I $(INC) -o $(OBJ)/$(RBTL).o
-	$(CC) $(ARGS) -c $(SRC)/$(OPSL).c  -I $(INC) -o $(OBJ)/$(OPSL).o
+	$(CC) $(ARGS) -c $(_LLL)/$(LLL).c  -I $(INC) -o $(OBJ)/$(LLL).o
+	$(CC) $(ARGS) -c $(_HTL)/$(HTL).c  -I $(INC) -o $(OBJ)/$(HTL).o
+	$(CC) $(ARGS) -c $(_RBTL)/$(RBTL).c  -I $(INC) -o $(OBJ)/$(RBTL).o
+	$(CC) $(ARGS) -c $(_OPSL)/$(OPSL).c  -I $(INC) -o $(OBJ)/$(OPSL).o
+	$(CC) $(ARGS) -c $(_SL)/$(SL).c  -I $(INC) -o $(OBJ)/$(SL).o
+
 
 exec: 
 	@echo "\nGerando executavel '$(EXEC_NAME)'"
@@ -43,4 +54,10 @@ clean:
 
 debug:
 	@echo "\nGerando executaveis de depuracao!"
-	$(CC) -g $(ARGS) $(APPS)/$(MAIN).c $(SRC)/$(HTL).c $(SRC)/$(RBTL).c $(SRC)/$(OPSL).c  -I $(INC) -o $(DEBUG)/$(EXEC_NAME)-debug
+	$(CC) -g $(ARGS) $(APPS)/$(MAIN).c \
+		$(_LLL)/$(LLL).c \
+		$(_HTL)/$(HTL).c \
+		$(_RBTL)/$(RBTL).c \
+		$(_OPSL)/$(OPSL).c \
+		$(_SL)/$(SL).c \
+		-I $(INC) -o $(DEBUG)/$(EXEC_NAME)-debug
