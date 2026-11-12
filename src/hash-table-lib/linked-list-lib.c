@@ -3,12 +3,12 @@
 #include <stdlib.h> 
 #include <stdio.h>
 
-typedef struct node {
+typedef struct Node{
     Vehicle *vehicle;
-    struct node * next;
+    struct Node * next;
 } Node;
 
-typedef struct list {
+typedef struct List {
     Node * start;
     Node * lastest;
     int size;
@@ -35,13 +35,14 @@ Node * create_node_ll() {
         printf("ERR: Erro ao alocar 'create_node_ll'\n");
         return NULL;
     }
+    printf("GOOD: Lista encadeada criada com sucesso.");    
     return n; 
 }
 
-void add_ll(List * l, Vehicle * v) {
+int add_ll(List * l, Vehicle * v) {
     Node * n = create_node_ll();
     if (n == NULL) {
-        return;
+        return 1;
     }
 
     n->vehicle = v;
@@ -55,34 +56,37 @@ void add_ll(List * l, Vehicle * v) {
         l->lastest = n;
     }
     l->size++;
+    return 0;
 }
 
 
-void search(List * l, int car_id) {
+Vehicle * search_ll(List * l, int k) {
     Node * n = l->start; 
     while (n->next != NULL) {
-        if (n->vehicle->id == car_id) {
-            vehicle_print(n->vehicle);
-            break;
+        if (n->vehicle->id == k) {
+            return n->vehicle;
         }
         n = n->next;
     }
+    return NULL;
 }
 
-void delete_one_ll(List * l, int car_id){
+int delete_one_ll(List * l, int k){
     Node * n = l->start;
     if (n == NULL) {
         printf("ERR: Lista Vazia - Remoção inválida");
-        return;
+        return 1;
     }
     if (n == l->lastest) {
         
     }
-    if (n->vehicle->id == l->lastest->vehicle) {
+    if (n->vehicle->id == l->lastest->vehicle->id) {
         l->lastest = NULL;
-        l->size = NULL;
+        l->size--;
         free(n);
     }
+
+    return 0;
 
 }
 void free_ll(List * l) {

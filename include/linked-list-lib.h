@@ -1,11 +1,14 @@
 #ifndef LINKED_LIST_H
 #define LINKED_LIST_H
 
-typedef struct list List;
-List * create_ll();
-List * search(int k);
+#include "structures-lib.h"
 
-void delete_one_ll(List * l, int k);
+typedef struct List List;
+List * create_ll();
+
+int add_ll(List * l, Vehicle * v);
+Vehicle * search_ll(List * l, int k);
+int delete_one_ll(List * l, int k);
 void free_ll(List * l);
 
 #endif

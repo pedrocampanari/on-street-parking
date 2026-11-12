@@ -9,19 +9,19 @@ typedef struct Node {
     struct Node *left, *right, *father;
 } Node;
 
-typedef struct Tree {
+typedef struct Tree{
     Node *root;
     Node *nil;
 } Tree;
 
 
-Tree *create_tree() {
+Tree *create_tree_rb() {
     Tree* t = NULL;
     t = (Tree *) malloc(sizeof(Tree));
     return (t == NULL)? NULL: t;
 }
 
-Node *search(Tree *t, int k) {
+Node *search_rb(Tree *t, int k) {
     Node *x = t->root;
     while (x != t->nil && x->key != k) {
         x = (k < x->key)? x->left : x->right;
@@ -33,7 +33,7 @@ Node *search(Tree *t, int k) {
 }
 
 
-void left_rot(Tree *t, Node *x) {
+void left_rot_rb(Tree *t, Node *x) {
     Node *y = x->right;
     x->right = y->left;
 
@@ -54,7 +54,7 @@ void left_rot(Tree *t, Node *x) {
     x->father = y;
 }
 
-void right_rot(Tree *t, Node *y){
+void right_rot_rb(Tree *t, Node *y){
     Node *x = y->left;
     x->left = y->right;
 
@@ -75,7 +75,7 @@ void right_rot(Tree *t, Node *y){
     x->father = y;
 }
 
-void correct_insertion(Tree *t, Node *z) {
+void correct_insertion_rb(Tree *t, Node *z) {
     while (z->father->color == RED) {
         if (z->father == z->father->father->left) {
             Node *uncle = z->father->father->right;
@@ -87,11 +87,11 @@ void correct_insertion(Tree *t, Node *z) {
             } else {
                 if (z == z->father->right) {
                     z = z->father;
-                    left_rot(t, z);
+                    left_rot_rb(t, z);
                 }
                 z->father->color = BLACK;
                 z->father->father->color = RED;
-                right_rot(t, z->father->father);
+                right_rot_rb(t, z->father->father);
             }
         } else {
             Node *uncle = z->father->father->left;
@@ -103,11 +103,11 @@ void correct_insertion(Tree *t, Node *z) {
             } else {
                 if (z == z->father->left) {
                     z = z->father;
-                    right_rot(t, z);
+                    right_rot_rb(t, z);
                 }
                 z->father->color = BLACK;
                 z->father->father->color = RED;
-                left_rot(t, z->father->father);
+                left_rot_rb(t, z->father->father);
             }
         }
     }

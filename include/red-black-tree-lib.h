@@ -4,11 +4,11 @@
 typedef struct Node Node;
 typedef struct Tree Tree;
 
-Tree *create_tree();
-Node *search(Tree *t, int k);
+Tree *create_tree_rb();
+Node *search_rb(Tree *t, int k);
 
-void left_rot(Tree *t, Node *x);
-void right_rot(Tree *t, Node *y);
-void correct_insertion(Tree *t, Node *z);
+void left_rot_rb(Tree *t, Node *x);
+void right_rot_rb(Tree *t, Node *y);
+void correct_insertion_rb(Tree *t, Node *z);
 
 #endif

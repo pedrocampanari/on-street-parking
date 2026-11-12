@@ -7,5 +7,6 @@ extern void clear_buffer();
 extern void list_options();
 extern void free_up_memory();
 extern void start_application();
+extern int confirm();
 
 #endif
