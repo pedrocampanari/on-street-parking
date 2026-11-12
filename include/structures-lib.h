@@ -11,5 +11,6 @@ typedef struct Vehicle_Struct {
 
 
 Vehicle create_vehicle_menu();
+void vehicle_print(Vehicle * v);
 
 #endif
