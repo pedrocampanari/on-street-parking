@@ -59,9 +59,11 @@ void park_vehicle() {
             do {
                 printf("Por-favor, informe um ID diferente: ");
                 scanf("%d", &v->id);
-            } while (insert_ht(vehicles_list, v));
+            } while (insert_ht(vehicles_list, v) != 201);
         }
     }
+
+    print_ht(vehicles_list);
 
 
 }

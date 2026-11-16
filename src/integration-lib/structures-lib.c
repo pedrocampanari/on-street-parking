@@ -22,7 +22,7 @@ Vehicle * create_vehicle_menu() {
     }
 
     // Construindo menu 
-    printf("ID: ");
+    printf("\nID: ");
     scanf("%d", &v->id);
     printf("\n\t1. CARRO\n");
     printf("\t2. SUV\n");

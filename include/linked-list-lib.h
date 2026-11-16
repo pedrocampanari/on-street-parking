@@ -10,5 +10,6 @@ int add_ll(List * l, Vehicle * v);
 Vehicle * search_ll(List * l, int k);
 int delete_one_ll(List * l, int k);
 void free_ll(List * l);
+void print_ll(List * l);
 
 #endif

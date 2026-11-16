@@ -35,7 +35,7 @@ Node * create_node_ll() {
         printf("ERR: Erro ao alocar 'create_node_ll'\n");
         return NULL;
     }
-    printf("GOOD: Lista encadeada criada com sucesso.");    
+    printf("GOOD: Lista encadeada criada com sucesso.\n");    
     return n; 
 }
 
@@ -62,7 +62,7 @@ int add_ll(List * l, Vehicle * v) {
 
 Vehicle * search_ll(List * l, int k) {
     Node * n = l->start; 
-    while (n->next != NULL) {
+    while (n != NULL) {
         if (n->vehicle->id == k) {
             return n->vehicle;
         }
@@ -91,4 +91,12 @@ int delete_one_ll(List * l, int k){
 }
 void free_ll(List * l) {
 
+}
+
+void print_ll(List * l) {
+    Node * n = l->start; 
+    while (n != NULL) {
+        printf(" %d ", n->vehicle->id);
+        n = n->next;
+    }
 }

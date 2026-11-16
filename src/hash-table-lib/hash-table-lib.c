@@ -22,18 +22,24 @@ HashTable * create_ht(int m) {
         return NULL;
     }
 
-    ht->b = (Bucket**) malloc(sizeof(Bucket*) * m);
-    if (ht->b == NULL) {
-        printf("ERR: Falha ao alocar Bucket em Tabela Hash\n");
-        return NULL;
-    }
-
     ht->n = 0;
     ht->m = m;
     ht->m_hash_func = 11;
     load_factor_updater_ht(ht);
-    printf("GOOD: Tabela Hash criada com sucesso.");    
-    
+
+    ht->b = (Bucket**) malloc(sizeof(Bucket*) * m);
+    if (ht->b == NULL) {
+        printf("ERR: Falha ao alocar Bucket em Tabela Hash\n");
+        free(ht);
+        return NULL;
+    }
+
+    for(int i = 0; i < m; i++) {
+        ht->b[i] = (Bucket*) malloc(sizeof(Bucket));
+        ht->b[i]->list = create_ll();
+    }
+
+    printf("GOOD: Tabela Hash criada com sucesso.");        
     return ht;
 }
 
@@ -61,14 +67,6 @@ int insert_ht(HashTable * ht, Vehicle * v) {
 
     int hash = h(v->id, ht->m_hash_func);
 
-
-    if (ht->b[hash]->list == NULL) { // Segmentation fault
-        //segmentation fault
-        ht->b[hash]->list = create_ll();
-        if (ht->b[hash]->list == NULL) {
-            return 500;
-        }
-    }
 
     if (search_ht(ht, v->id) != NULL) {
         printf("ERR(401): existe veiculo de mesmo 'id'.\n");
@@ -114,6 +112,13 @@ void delete_one_ht(HashTable * ht, int k) {
     ht->n--;
     load_factor_updater_ht(ht);
     printf("GOOD: Feito com sucesso.");    
+}
+
+
+void print_ht(HashTable * ht) {
+    for (int i = 0; i < ht->m; i++) {
+        print_ll(ht->b[i]->list); 
+    }
 }
 
 
