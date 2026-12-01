@@ -24,13 +24,49 @@ Vehicle * create_vehicle_menu() {
     // Construindo menu 
     printf("\nID: ");
     scanf("%d", &v->id);
-    printf("\n\t1. CARRO\n");
+
+    printf("\n\t0. CANCELAR\n");
+    printf("\t1. CARRO\n");
     printf("\t2. SUV\n");
     printf("\t3. CAMINHAO\n");
     printf("\t4. VAN\n");
     printf("\t5. CAMINHONETE\n");
-    printf("TIPO: \n");
-    // scanf("%d", &v->type);
+
+    int type;
+    do {
+        printf("TIPO: ");
+        scanf("%d", &type);
+        switch(type) {
+            case 1: {
+                v->type = CAR;
+                break;
+            }
+            case 2: {
+                v->type = SUV;
+                break;
+            }
+            case 3: {
+                v->type = TRUCK;
+                break;
+            }
+            case 4: {
+                v->type = VAN;
+                break;
+            }
+            case 5: {
+                v->type = PICKUP;
+                break;
+            }
+            case 0: {
+                printf("OK. Cancelando inserção\n");
+                return NULL;
+            }
+            default: {
+                printf("ERR: Digito inválido.\n");
+            }
+        }
+    } while (!((type >= 0) && (type <= 5)));
+    
     v->type = CAR;
     printf("TAMANHO(m): ");
     scanf("%f", &v->size);

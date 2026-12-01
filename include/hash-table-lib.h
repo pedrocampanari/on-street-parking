@@ -18,5 +18,6 @@ typedef struct {
 HashTable * create_ht(int m);
 int insert_ht(HashTable * ht, Vehicle * v);
 void print_ht(HashTable * ht);
+void print_hash_table_config(HashTable * ht);
 
 #endif

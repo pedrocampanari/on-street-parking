@@ -20,7 +20,7 @@ int first_allocation() {
 
         available_parking_spaces = create_tree_rb();
         sections_of_the_road = create_tree_rb();
-        vehicles_list = create_ht(11);
+        vehicles_list = create_ht((int)track_length);
 
         if (available_parking_spaces == NULL) {
             printf("ERR: falha ao alocar arvore 'avaliable_parking_spaces'\n");
@@ -56,10 +56,12 @@ void park_vehicle() {
     int statusCode = insert_ht(vehicles_list, v);
     if (statusCode != 200) {
         if (statusCode == 401) {
+            int i = 0;
             do {
                 printf("Por-favor, informe um ID diferente: ");
                 scanf("%d", &v->id);
-            } while (insert_ht(vehicles_list, v) != 201);
+                i++;
+            } while (insert_ht(vehicles_list, v) != 201 || i < 2); // XOR 
         }
     }
 

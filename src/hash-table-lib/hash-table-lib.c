@@ -1,17 +1,52 @@
 #include "hash-table-lib.h"
-// #include "linked-list-lib.h"
 #include "structures-lib.h" 
 #include "on-parking-street-lib.h"
 #include <stdio.h>
-#include <stdlib.h> 
+#include <stdlib.h>
+#include <math.h> 
 
 
 unsigned int h(int k, int m) {
     return k % m;
 }
 
+
+int is_prime(int n){
+    if (n <= 1) {
+        return 0;
+    }
+
+    int limit = (int)sqrt(n);
+    
+    for (int i = 2; i <= limit; i++) {
+        if (n % i == 0) {
+            return 0;
+        }
+    }
+    return 1;
+}
+int prime_generator(int m) {
+    int length = m;
+    if (m % 2 == 0) {
+        length++;
+    }
+
+    while(!is_prime(length)) {
+        length+=2;
+    }
+    return length;
+}
+
 void load_factor_updater_ht(HashTable *ht) {
-    ht->load_factor = ht->n / ht->m;
+    ht->load_factor = ((float) ht->n / (float) ht->m) * 100;
+}
+
+void print_hash_table_config(HashTable * ht) {
+    printf("\n---------------------------------------------------\n"); 
+    printf("M: %d\n", ht->m);
+    printf("N: %d\n", ht->n);
+    printf("M_HASH_FUNCTION: %d", ht->m_hash_func);
+    printf("\n---------------------------------------------------\n"); 
 }
 
 
@@ -23,23 +58,24 @@ HashTable * create_ht(int m) {
     }
 
     ht->n = 0;
-    ht->m = m;
-    ht->m_hash_func = 11;
+    ht->m = m * 2;
+    ht->m_hash_func = prime_generator(ht->m); // Pesquisar como redimensionar tabela hash
     load_factor_updater_ht(ht);
 
-    ht->b = (Bucket**) malloc(sizeof(Bucket*) * m);
+    ht->b = (Bucket**) malloc(sizeof(Bucket*) * ht->m);
     if (ht->b == NULL) {
         printf("ERR: Falha ao alocar Bucket em Tabela Hash\n");
         free(ht);
         return NULL;
     }
 
-    for(int i = 0; i < m; i++) {
+    for(int i = 0; i < ht->m; i++) {
         ht->b[i] = (Bucket*) malloc(sizeof(Bucket));
         ht->b[i]->list = create_ll();
     }
 
-    printf("GOOD: Tabela Hash criada com sucesso.");        
+    printf("GOOD: Tabela Hash criada com sucesso.\n");  
+    print_hash_table_config(ht);      
     return ht;
 }
 
@@ -66,7 +102,7 @@ int insert_ht(HashTable * ht, Vehicle * v) {
 
 
     int hash = h(v->id, ht->m_hash_func);
-
+    
 
     if (search_ht(ht, v->id) != NULL) {
         printf("ERR(401): existe veiculo de mesmo 'id'.\n");
@@ -116,8 +152,13 @@ void delete_one_ht(HashTable * ht, int k) {
 
 
 void print_ht(HashTable * ht) {
+    printf("\n---------------------------------------------------\n"); 
+    printf("\nLoad factor: %.2f %%", ht->load_factor);
+    printf("\n---------------------------------------------------\n"); 
     for (int i = 0; i < ht->m; i++) {
+        printf("%d:", i);
         print_ll(ht->b[i]->list); 
+        printf("\n");
     }
 }
 
