@@ -41,11 +41,30 @@ void load_factor_updater_ht(HashTable *ht) {
     ht->load_factor = ((float) ht->n / (float) ht->m) * 100;
 }
 
+HashTable * resize_ht(HashTable * ht) {
+    if (ht == NULL) {
+        return NULL;
+    }
+
+    HashTable * new_ht = create_ht((ht->m));
+    for (int i = 0; i < ht->m; i++) {
+        Bucket * b = ht->b[i];
+        Node * n = b->list->start;
+        while(n != NULL){
+            Vehicle * v = n->vehicle;
+            insert_ht(new_ht, v);
+            n = n->next;
+        }
+    }
+    free_ht(ht);
+    return new_ht;
+}
+
 void print_hash_table_config(HashTable * ht) {
     printf("\n---------------------------------------------------\n"); 
     printf("M: %d\n", ht->m);
     printf("N: %d\n", ht->n);
-    printf("M_HASH_FUNCTION: %d", ht->m_hash_func);
+    printf("LOAD FACTOR: %.2f", ht->load_factor);
     printf("\n---------------------------------------------------\n"); 
 }
 
@@ -58,8 +77,7 @@ HashTable * create_ht(int m) {
     }
 
     ht->n = 0;
-    ht->m = m * 2;
-    ht->m_hash_func = prime_generator(ht->m); // Pesquisar como redimensionar tabela hash
+    ht->m = prime_generator(m * 2); // Pesquisar como redimensionar tabela hash
     load_factor_updater_ht(ht);
 
     ht->b = (Bucket**) malloc(sizeof(Bucket*) * ht->m);
@@ -74,7 +92,7 @@ HashTable * create_ht(int m) {
         ht->b[i]->list = create_ll();
     }
 
-    printf("GOOD: Tabela Hash criada com sucesso.\n");  
+    printf("GOOD: Tabela Hash criada com sucesso.");  
     print_hash_table_config(ht);      
     return ht;
 }
@@ -85,7 +103,7 @@ Vehicle * search_ht(HashTable *ht, int k) {
         return NULL;
     }
 
-    int hash = h(k, ht->m_hash_func);
+    int hash = h(k, ht->m);
     Vehicle * v = search_ll(ht->b[hash]->list, k);
 
     if (v != NULL) {
@@ -100,8 +118,7 @@ int insert_ht(HashTable * ht, Vehicle * v) {
         return 404;
     }
 
-
-    int hash = h(v->id, ht->m_hash_func);
+    int hash = h(v->id, ht->m);
     
 
     if (search_ht(ht, v->id) != NULL) {
@@ -116,7 +133,7 @@ int insert_ht(HashTable * ht, Vehicle * v) {
 
     ht->n++;
     load_factor_updater_ht(ht);
-    printf("GOOD(201): Feito com sucesso.");    
+    printf("\nGOOD(201): ID(%d) inserido com sucesso.", v->id);    
     return 201;
 }
 
@@ -139,7 +156,7 @@ void delete_one_ht(HashTable * ht, int k) {
         return;
     }
 
-    int hash = h(k, ht->m_hash_func);
+    int hash = h(k, ht->m);
     if (delete_one_ll(ht->b[hash]->list, k)){
         printf("ERR: Falha ao remover veiculo.\n");
         return;
@@ -150,16 +167,34 @@ void delete_one_ht(HashTable * ht, int k) {
     printf("GOOD: Feito com sucesso.");    
 }
 
+void free_ht(HashTable * ht){
+    if (ht == NULL) {
+        return;
+    }
+
+    if (ht->b != NULL) {
+        for (int i = 0; i < ht->m; i++) {
+            if (ht->b[i] != NULL) {
+                free_ll(ht->b[i]->list);
+                free(ht->b[i]);
+            }
+        }
+        free(ht->b);
+    }
+    free(ht);
+}
+
 
 void print_ht(HashTable * ht) {
-    printf("\n---------------------------------------------------\n"); 
-    printf("\nLoad factor: %.2f %%", ht->load_factor);
-    printf("\n---------------------------------------------------\n"); 
+    printf("\n\n===================================================\n"); 
+    printf("Load factor: %.2f %%", ht->load_factor);
+    printf("\n===================================================\n"); 
     for (int i = 0; i < ht->m; i++) {
         printf("%d:", i);
         print_ll(ht->b[i]->list); 
         printf("\n");
     }
+    printf("===================================================\n"); 
 }
 
 

@@ -18,6 +18,7 @@ int main(){
             }
             case 2: {
                 printf("Voce escolheu sair da vaga!\n");
+                leaving_park();
                 break;
             }
             case 3: {

@@ -3,6 +3,7 @@
 
 
 extern void park_vehicle();
+extern void leaving_park();
 extern void clear_buffer();
 extern void list_options();
 extern void free_up_memory();

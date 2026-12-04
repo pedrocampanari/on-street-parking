@@ -23,14 +23,14 @@ EXEC_NAME = on-parking-street
 
 
 CC = gcc
-ARGS = -Wall -Wextra -pedantic
+ARGS = -Wall -Wextra -pedantic 
 
 all: clean tads exec debug
 
 tads:
 	@echo "\nGerando tads!"
 	$(CC) $(ARGS) -c $(_LLL)/$(LLL).c  -I $(INC) -o $(OBJ)/$(LLL).o
-	$(CC) $(ARGS) -c -lm $(_HTL)/$(HTL).c  -I $(INC) -o $(OBJ)/$(HTL).o
+	$(CC) $(ARGS) -c $(_HTL)/$(HTL).c  -I $(INC) -o $(OBJ)/$(HTL).o
 	$(CC) $(ARGS) -c $(_RBTL)/$(RBTL).c  -I $(INC) -o $(OBJ)/$(RBTL).o
 	$(CC) $(ARGS) -c $(_OPSL)/$(OPSL).c  -I $(INC) -o $(OBJ)/$(OPSL).o
 	$(CC) $(ARGS) -c $(_SL)/$(SL).c  -I $(INC) -o $(OBJ)/$(SL).o
@@ -38,7 +38,7 @@ tads:
 
 exec: 
 	@echo "\nGerando executavel '$(EXEC_NAME)'"
-	$(CC) $(ARGS) $(APPS)/$(MAIN).c  -I $(INC) $(OBJ)/*.o -o $(BIN)/$(EXEC_NAME)
+	$(CC) $(ARGS) $(APPS)/$(MAIN).c  -I $(INC) $(OBJ)/*.o -o $(BIN)/$(EXEC_NAME) -lm
 	
 run:
 	clear
@@ -54,10 +54,10 @@ clean:
 
 debug:
 	@echo "\nGerando executaveis de depuracao!"
-	$(CC) -g -lm $(ARGS) $(APPS)/$(MAIN).c \
+	$(CC) -g $(ARGS) $(APPS)/$(MAIN).c \
 		$(_LLL)/$(LLL).c \
 		$(_HTL)/$(HTL).c \
 		$(_RBTL)/$(RBTL).c \
 		$(_OPSL)/$(OPSL).c \
 		$(_SL)/$(SL).c \
-		-I $(INC) -o $(DEBUG)/$(EXEC_NAME)-debug
+		-I $(INC) -o $(DEBUG)/$(EXEC_NAME)-debug -lm

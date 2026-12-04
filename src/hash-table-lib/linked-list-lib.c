@@ -1,18 +1,6 @@
 #include "linked-list-lib.h"
-#include "structures-lib.h"
 #include <stdlib.h> 
 #include <stdio.h>
-
-typedef struct Node{
-    Vehicle *vehicle;
-    struct Node * next;
-} Node;
-
-typedef struct List {
-    Node * start;
-    Node * lastest;
-    int size;
-} List;
 
 List * create_ll() {
     List * l = NULL; 
@@ -32,10 +20,10 @@ Node * create_node_ll() {
     Node * n = NULL;
     n = (Node*) malloc(sizeof(Node));
     if (n == NULL) {
-        printf("ERR: Erro ao alocar 'create_node_ll'\n");
+        printf("\nERR: Erro ao alocar 'create_node_ll'");
         return NULL;
     }
-    printf("GOOD: Lista encadeada criada com sucesso.\n");    
+    printf("\nGOOD: Lista encadeada criada com sucesso.");    
     return n; 
 }
 
@@ -72,25 +60,67 @@ Vehicle * search_ll(List * l, int k) {
 }
 
 int delete_one_ll(List * l, int k){
-    Node * n = l->start;
-    if (n == NULL) {
-        printf("ERR: Lista Vazia - Remoção inválida");
+    if (l == NULL) {
+        printf("\nERR: Lista nula - 'delete_one_ll'");
         return 1;
     }
-    if (n == l->lastest) {
-        
+
+    if (l->start == NULL) {
+        printf("\nERR: Lista vazia - 'delete_one_ll'");
+        return 1;
     }
-    if (n->vehicle->id == l->lastest->vehicle->id) {
-        l->lastest = NULL;
+
+    Node * n = l->start;
+
+    if (n->vehicle->id == k) {
+        l->start = n->next;
+        if (l->start == NULL) {
+            l->lastest = NULL;
+        }
+    
         l->size--;
+        free(n->vehicle);
         free(n);
+        return 0;
     }
 
-    return 0;
+    while (n->next != NULL){
+        
+        if (n->next->vehicle->id == k) {
+            Node * aux = n->next;
+            n->next = aux->next;
 
+            if (n->next == NULL) {
+                l->lastest = n;
+            }
+
+            l->size--;
+            free(n->next->vehicle);
+            free(n->next);
+            return 0;
+        }
+        n = n->next;
+    }
+    printf("ERR: veículo não encontrado!\n");
+    return 1;
 }
-void free_ll(List * l) {
+void free_node(Node * n) {
+    if (n == NULL) {
+        return;
+    }
+    free_node(n->next);
+    free(n);
+}
 
+void free_ll(List * l) {
+    if (l == NULL) {
+        return;
+    }
+
+    free_node(l->start);
+    l->lastest = NULL;
+    l->start = NULL;
+    free(l);
 }
 
 void print_ll(List * l) {

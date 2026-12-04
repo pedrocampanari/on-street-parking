@@ -8,6 +8,20 @@ Vehicle * create_vehicle() {
     return (v == NULL)? NULL: v;
 }
 
+Space * create_space(float size) {
+    Space * s = (Space *) malloc (sizeof(Space));
+    if (s == NULL) {
+        printf("ERR: Falha ao alocar vaga\n" );
+        return NULL;
+    }
+
+    s->id = (float) size * 100;
+    s->size = size;
+    s->v = NULL;
+
+    return s;
+}
+
 void free_vehicle(Vehicle * v) {
     free(v);
 }
