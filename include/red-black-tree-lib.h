@@ -14,18 +14,19 @@ typedef struct RBNode{
 typedef struct {
     RBNode * root;
     RBNode * nil;
+    int type;
 } Tree;
 
 
-Tree *create_tree_rb();
+Tree *create_tree_rb(int type);
 RBNode * create_node_rb();
 RBNode *search_rb(Tree *t, int k);
 
 void left_rot_rb(Tree *t, RBNode *x);
 void right_rot_rb(Tree *t, RBNode *y);
 void insertion_rb(Tree *t, Space * s);
+void inOrderPrint(RBNode * r);
 
 
-
-void imprimirEmOrdem(RBNode *raiz, RBNode *nil); // Lembrar de apagar
+void imprimirEmOrdem(RBNode *raiz, RBNode *nil, int type); // Lembrar de apagar
 #endif

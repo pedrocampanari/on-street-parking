@@ -2,14 +2,15 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-Tree *create_tree_rb() {
+Tree *create_tree_rb(int type) {
     Tree* t = NULL;
     t = (Tree *) malloc(sizeof(Tree));
     t->root = NULL;
     t->nil = create_node_rb();
     t->nil->color = BLACK;
-
     t->root = t->nil;
+    t->type = type;
+    
     return (t == NULL)? NULL: t;
 }
 
@@ -52,9 +53,23 @@ void insertion_rb(Tree * t, Space * s) {
     RBNode *y = t->nil;
     RBNode *x = t->root;
 
+    float z_id, y_id, x_id;
+
+    z_id = (!t->type) ? (z->s->size) : ((int) (z->s->id));
+
+    if(y->s != NULL && x->s != NULL) {
+        y_id = y->s->size;
+        x_id = z->s->size;
+
+        if(t->type != 0) {
+            y_id = (int) y->s->id;
+            x_id = (int) x->s->id;
+        }
+    }
+
     while (x != t->nil) {
         y = x;
-        if (z->s->id < x->s->id) {
+        if (z_id < x_id) {
             x = x->left;
         } else {
             x = x->right;
@@ -64,7 +79,7 @@ void insertion_rb(Tree * t, Space * s) {
     z->father = y;
     if (y == t->nil) {
         t->root = z; 
-    } else if (z->s->id < y->s->id) {
+    } else if (z_id < y_id) {
         y->left = z;
     } else {
         y->right = z;
@@ -107,6 +122,12 @@ void insertion_rb(Tree * t, Space * s) {
     }
     t->root->color = BLACK;
 
+
+
+}
+
+RBNode * merge_node() {
+    RBNode * n = create_node_rb();
 
 
 }
@@ -165,21 +186,34 @@ void right_rot_rb(Tree *t, RBNode *y){
     y->father = x;
 }
 
-void imprimirEmOrdem(RBNode *raiz, RBNode *nil) {
+void inOrderPrint(RBNode * r) {
+    if (r == NULL){
+        return;
+    }
+    inOrderPrint(r->left);    
+    printf("[%d %.2f]", r->s->v == NULL? "livre": r->s->v->id, r->s->size);
+    inOrderPrint(r->right);    
+    printf("\n");
+}
+
+void imprimirEmOrdem(RBNode *raiz, RBNode *nil, int type) {
     if (raiz == nil || raiz == NULL) return;
 
     static int nivel = 0;
 
     nivel++;
-    imprimirEmOrdem(raiz->right, nil);
+    imprimirEmOrdem(raiz->right, nil, type);
     nivel--;
 
     for (int i = 0; i < nivel; i++) {
         printf("      ");
     }
-    printf("%d (%c)\n", raiz->s->id, raiz->color == RED ? 'V' : 'P');
-
+    if (type){
+        printf("%d (%c)\n", raiz->s->id, raiz->color == RED ? 'V' : 'P');
+    } else {
+        printf("%.2f (%c)\n", raiz->s->size, raiz->color == RED ? 'V' : 'P');
+    }
     nivel++;
-    imprimirEmOrdem(raiz->left, nil);
+    imprimirEmOrdem(raiz->left, nil, type);
     nivel--;
 }

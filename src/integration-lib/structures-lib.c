@@ -8,6 +8,11 @@ Vehicle * create_vehicle() {
     return (v == NULL)? NULL: v;
 }
 
+int id_generator(){
+    static int id = 0;
+    return id++;
+}
+
 Space * create_space(float size) {
     Space * s = (Space *) malloc (sizeof(Space));
     if (s == NULL) {
@@ -15,7 +20,7 @@ Space * create_space(float size) {
         return NULL;
     }
 
-    s->id = (float) size * 100;
+    s->id = id_generator();
     s->size = size;
     s->v = NULL;
 

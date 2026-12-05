@@ -18,8 +18,8 @@ HashTable * vehicles_list = NULL;
 int first_allocation() {
     if (available_parking_spaces == NULL && sections_of_the_road == NULL && vehicles_list == NULL) {
         int initial_size = 1;
-        available_parking_spaces = create_tree_rb();
-        sections_of_the_road = create_tree_rb();
+        available_parking_spaces = create_tree_rb(0);
+        sections_of_the_road = create_tree_rb(0);
         vehicles_list = create_ht(initial_size);
 
         if (available_parking_spaces == NULL) {
@@ -50,7 +50,7 @@ int first_allocation() {
 
 
 
-        imprimirEmOrdem(sections_of_the_road->root, sections_of_the_road->nil); 
+        inOrderPrint(sections_of_the_road->root);
     }
     return 0;
 }
