@@ -8,7 +8,7 @@
 
 
 
-float track_length;
+float track_length, capacity;
 Tree * available_parking_spaces = NULL;
 Tree * sections_of_the_road = NULL;
 HashTable * vehicles_list = NULL;
@@ -37,20 +37,12 @@ int first_allocation() {
         }
 
         Space * s = create_space(track_length);
-        Space * s1 = create_space(track_length+1);
-        Space * s2 = create_space(track_length+5);
-        Space * s3 = create_space(track_length+1);
-        Space * s4 = create_space(track_length+2);
         insertion_rb(sections_of_the_road, s);
-        insertion_rb(sections_of_the_road, s1);
+        insertion_rb(available_parking_spaces, s);
 
-        insertion_rb(sections_of_the_road, s2);
-        insertion_rb(sections_of_the_road, s3);
-        insertion_rb(sections_of_the_road, s4);
-
-
-
-        inOrderPrint(sections_of_the_road->root);
+        capacity = (sections_of_the_road->n / (float) track_length) * 100;
+        printf("Via: %.2f m\tOcupação: %.2f\n", track_length, capacity);
+        inOrderPrint(sections_of_the_road, sections_of_the_road->root);
     }
     return 0;
 }
@@ -86,7 +78,18 @@ void park_vehicle() {
         }
     }
 
-    print_ht(vehicles_list);
+    searchForSpace(available_parking_spaces, sections_of_the_road, v); 
+    
+    printf("\n===================================================\n"); 
+
+    capacity = (sections_of_the_road->n / (float) track_length) * 100;
+    printf("\nVia: %.2f m\tOcupação: %.2f\n", track_length, capacity);
+    inOrderPrint(sections_of_the_road, sections_of_the_road->root);
+    printf("\n");
+    inOrderPrint(available_parking_spaces, available_parking_spaces->root);
+
+
+    //print_ht(vehicles_list);
 }
 
 void leaving_park() {

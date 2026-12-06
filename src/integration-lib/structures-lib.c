@@ -9,7 +9,7 @@ Vehicle * create_vehicle() {
 }
 
 int id_generator(){
-    static int id = 0;
+    static int id = 1;
     return id++;
 }
 

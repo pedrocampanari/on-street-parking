@@ -15,18 +15,24 @@ typedef struct {
     RBNode * root;
     RBNode * nil;
     int type;
+    int n;
 } Tree;
 
 
 Tree *create_tree_rb(int type);
 RBNode * create_node_rb();
 RBNode *search_rb(Tree *t, int k);
+int remove_node_rb(Tree * t, int key);
+void delete_fixup_rb(Tree * t, RBNode * x);
+void transplant_rb(Tree * t, RBNode * u, RBNode *v);
+void delete_rb(Tree * t, RBNode * z);
+RBNode * tree_sucessor(Tree * t, RBNode * z);
 
 void left_rot_rb(Tree *t, RBNode *x);
 void right_rot_rb(Tree *t, RBNode *y);
 void insertion_rb(Tree *t, Space * s);
-void inOrderPrint(RBNode * r);
+RBNode * querySpace(Tree * t, RBNode *r, Vehicle *v);
+void searchForSpace(Tree *t, Tree*u, Vehicle *v);
+void inOrderPrint(Tree * t, RBNode * r);
 
-
-void imprimirEmOrdem(RBNode *raiz, RBNode *nil, int type); // Lembrar de apagar
 #endif
