@@ -1,3 +1,16 @@
+/*
+Trabalho Prático - Estacionamento em uma via
+Estrutura de Dados II - IFMS Campus Três Lagoas
+Pedro Henrique Oliveira Campanari 
+
+Árvore balanceada escolhida: RUBRO-NEGRA
+    - avaliable_parking_spaces: vagas livres, ordenadas por tamanho
+    - sections_of_the_road: todos os trechos da via
+
+Tabela Hash: encadeamento separado, h(k) k mod m, m primo.
+
+*/
+
 #include <stdio.h>
 #include <stdlib.h>
 #include "on-parking-street-lib.h"
@@ -10,7 +23,7 @@ int main(){
         scanf(" %c", &opt);
         clear_buffer();
 
-        switch(atoi(&opt)) {
+        switch(opt - '0') {
             case 1: {  
                 printf("Voce escolheu estacionar!\n");
                 park_vehicle();

@@ -12,15 +12,30 @@ float track_length, capacity;
 Tree * available_parking_spaces = NULL;
 Tree * sections_of_the_road = NULL;
 HashTable * vehicles_list = NULL;
+WaitingList * waiting_list = NULL;
 
+
+void status() {
+    capacity = occupied_rb(sections_of_the_road, sections_of_the_road->root)/track_length * 100;
+    printf("\n===================================================\n"); 
+    printf("\nVia: %.2f m\tOcupação: %.2f %%\n", track_length, capacity);
+    inOrderPrint(sections_of_the_road, sections_of_the_road->root);
+    printf("\n\nÁRVORE DE VAGAS LIVRES: \n");
+    printTreeRB(available_parking_spaces, available_parking_spaces->root, 0);
+    print_ht(vehicles_list);
+    printf("\nFILA DE ESPERA: ");
+    print_ll(waiting_list->list);
+    printf("\n");
+}
 
 
 int first_allocation() {
     if (available_parking_spaces == NULL && sections_of_the_road == NULL && vehicles_list == NULL) {
         int initial_size = 1;
         available_parking_spaces = create_tree_rb(0);
-        sections_of_the_road = create_tree_rb(0);
+        sections_of_the_road = create_tree_rb(1);
         vehicles_list = create_ht(initial_size);
+        waiting_list = create_wl();
 
         if (available_parking_spaces == NULL) {
             printf("ERR: falha ao alocar arvore 'avaliable_parking_spaces'\n");
@@ -36,13 +51,16 @@ int first_allocation() {
             return 1;
         }
 
+        if (waiting_list == NULL) {
+            printf("ERR: falha ao alocar tabela hash 'waiting_list'\n");
+            return 1;
+        }
+
         Space * s = create_space(track_length);
         insertion_rb(sections_of_the_road, s);
         insertion_rb(available_parking_spaces, s);
 
-        capacity = (sections_of_the_road->n / (float) track_length) * 100;
-        printf("Via: %.2f m\tOcupação: %.2f\n", track_length, capacity);
-        inOrderPrint(sections_of_the_road, sections_of_the_road->root);
+        status();
     }
     return 0;
 }
@@ -57,6 +75,12 @@ void park_vehicle() {
     Vehicle * v;
     v = create_vehicle_menu();
     if (v == NULL) {
+        return;
+    }
+
+    if (v->size > track_length) {
+        printf("ERR: veículo de %.2f m é maior que a via, recusado\n", v->size);
+        free(v);
         return;
     }
 
@@ -78,16 +102,11 @@ void park_vehicle() {
         }
     }
 
-    searchForSpace(available_parking_spaces, sections_of_the_road, v); 
+    searchForSpace(available_parking_spaces, sections_of_the_road, v, waiting_list); 
     
     printf("\n===================================================\n"); 
 
-    capacity = (sections_of_the_road->n / (float) track_length) * 100;
-    printf("\nVia: %.2f m\tOcupação: %.2f\n", track_length, capacity);
-    inOrderPrint(sections_of_the_road, sections_of_the_road->root);
-    printf("\n");
-    inOrderPrint(available_parking_spaces, available_parking_spaces->root);
-
+    status();
 
     //print_ht(vehicles_list);
 }
@@ -105,7 +124,31 @@ void leaving_park() {
     int k;
     printf("\nInforme o ID do veículo desejado: ");
     scanf(" %d", &k);
-    delete_one_ht(vehicles_list, k); // Sem tratar erro por enquanto
+    
+    Vehicle * v = search_ht(vehicles_list, k);
+    if (v == NULL) {
+        printf("ERR: Veículo %d não encontrado\n", k);
+        return;
+    }
+
+    Space * s = v->space;
+
+    if (s == NULL) {
+        printf("Veículo está na lista de espera\n");
+        return; 
+    }
+
+    if (delete_one_ht(vehicles_list, k) != 0) {
+        return;
+    } 
+
+    if(s != NULL) {
+        s->v = NULL;
+        insertion_rb(available_parking_spaces, s);  
+    }
+    printf("\n===================================================\n"); 
+
+    status();
 
 }
 
@@ -131,6 +174,8 @@ void free_up_memory() {
     free(available_parking_spaces);
     free(sections_of_the_road);
     free_ht(vehicles_list);
+    free_ll(waiting_list->list);
+    free(waiting_list);
 }
 
 void clear_buffer() {

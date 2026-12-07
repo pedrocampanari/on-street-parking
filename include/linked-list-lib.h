@@ -4,18 +4,26 @@
 #include "structures-lib.h"
 
 
+
 typedef struct Node{
     Vehicle *vehicle;
     struct Node * next;
 } Node;
 
-typedef struct List {
+typedef struct {
     Node * start;
     Node * lastest;
     int size;
 } List;
 
+typedef struct  {
+    List * list;
+    int n;
+} WaitingList;
+
+
 List * create_ll();
+WaitingList * create_wl();
 
 int add_ll(List * l, Vehicle * v);
 Vehicle * search_ll(List * l, int k);

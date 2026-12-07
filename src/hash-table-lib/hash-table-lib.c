@@ -93,7 +93,7 @@ HashTable * create_ht(int m) {
     }
 
     printf("GOOD: Tabela Hash criada com sucesso.");  
-    print_hash_table_config(ht);      
+    // print_hash_table_config(ht);      
     return ht;
 }
 
@@ -137,34 +137,35 @@ int insert_ht(HashTable * ht, Vehicle * v) {
     return 201;
 }
 
-void delete_one_ht(HashTable * ht, int k) {
+int delete_one_ht(HashTable * ht, int k) {
     if (ht == NULL) {
         printf("ERR: Falha ao remover, sem Tabela Hash no parametro.\n");
-        return;
+        return 1;
     }
     Vehicle * v = search_ht(ht, k); 
 
     if (v == NULL) {
         printf("ERR: Veiculo n~ao encontrado.\n");
-        return;
+        return 1;
     }
 
     printf("\nDeseja remover o veiculo? ");
     vehicle_print(v);
     
     if (confirm() == 0) {
-        return;
+        return 1;
     }
 
     int hash = h(k, ht->m);
     if (delete_one_ll(ht->b[hash]->list, k)){
         printf("ERR: Falha ao remover veiculo.\n");
-        return;
+        return 1;
     }
 
     ht->n--;
     load_factor_updater_ht(ht);
     printf("GOOD: Feito com sucesso.");    
+    return 0;
 }
 
 void free_ht(HashTable * ht){
@@ -196,9 +197,3 @@ void print_ht(HashTable * ht) {
     }
     printf("===================================================\n"); 
 }
-
-
-// Aluno *t[100]; /* t[k]: aluno de matricula k */OK
-// Aluno* buscar(int k) { return t[k]; } OK
-// void inserir(Aluno *a) { t[a->matricula] = a; } OK
-// void remover(int k) { t[k] = NULL; } ?

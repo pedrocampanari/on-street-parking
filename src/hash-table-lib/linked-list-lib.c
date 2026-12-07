@@ -1,4 +1,5 @@
 #include "linked-list-lib.h"
+#include "structures-lib.h"
 #include <stdlib.h> 
 #include <stdio.h>
 
@@ -16,6 +17,20 @@ List * create_ll() {
     return l;
 }
 
+WaitingList * create_wl(){
+    WaitingList * wl = (WaitingList *) malloc(sizeof(WaitingList));
+
+    if (wl == NULL) {
+        return NULL;
+    }
+
+    wl->n = 0;
+    wl->list = create_ll();
+
+    return wl;
+}
+
+
 Node * create_node_ll() {
     Node * n = NULL;
     n = (Node*) malloc(sizeof(Node));
@@ -23,7 +38,7 @@ Node * create_node_ll() {
         printf("\nERR: Erro ao alocar 'create_node_ll'");
         return NULL;
     }
-    printf("\nGOOD: Lista encadeada criada com sucesso.");    
+    printf("\nGOOD: Nó criado com sucesso.");    
     return n; 
 }
 
@@ -95,8 +110,8 @@ int delete_one_ll(List * l, int k){
             }
 
             l->size--;
-            free(n->next->vehicle);
-            free(n->next);
+            free(aux->vehicle);
+            free(aux);
             return 0;
         }
         n = n->next;

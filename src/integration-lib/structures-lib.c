@@ -5,6 +5,9 @@
 Vehicle * create_vehicle() {
     Vehicle * v;
     v = (Vehicle*)  malloc(sizeof(Vehicle));
+    if (v == NULL) {
+        return NULL;
+    }
     return (v == NULL)? NULL: v;
 }
 
