@@ -35,7 +35,6 @@ void free_vehicle(Vehicle * v) {
 }
 
 Vehicle * create_vehicle_menu() {
-    //Implementar referente a burrice do usuario - Falta
     Vehicle * v;
     v = create_vehicle();
     if (v == NULL) {
@@ -43,7 +42,6 @@ Vehicle * create_vehicle_menu() {
         return NULL;
     }
 
-    // Construindo menu 
     printf("\nID: ");
     scanf("%d", &v->id);
 
