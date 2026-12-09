@@ -421,56 +421,6 @@ void delete_fixup_rb(Tree * t, RBNode * x) {
     x->color = BLACK;
 }
 
-int coalescing_rb (Tree * t, RBNode * r) {
-    if (r == t->nil) {
-        return 0;
-    }
-    if (coalescing_rb(t, r->left)) {
-        return 1;
-    }
-    if (r->father != t->nil && r->father != NULL && r->father->s != NULL && r->s != NULL) {
-        if (r->father->s->v == NULL && r->s->v == NULL) {
-            RBNode * f = r->father;
-
-            int size = r->s->size + f->s->size;
-            int id = (r->s->id < f->s->id) ? r->s->id : f->s->id;
-            delete_rb(t, r);
-            
-            
-            if (t->type == 1) {
-                f->s->size = size;
-                f->s->id = id;
-            } else {
-                int pos = (r->s->pos < f->s->pos) ? r->s->pos : f->s->pos;
-                Space * s = create_space(pos, size);
-                s->id = id;
-                s->v = NULL;
-
-                delete_rb(t, f);
-                insertion_rb(t, s);
-            }
-
-        
-            return 1;
-        }
-    }
-    return coalescing_rb(t, r->right);
-}
-
-int remove_node_rb(Tree * t, Tree * u, RBNode * n) {
-    if (n != t->nil && n != NULL) {
-        n->s->v = NULL;
-        while(coalescing_rb(t, t->root));
-
-        if(n->s != NULL) {
-            insertion_rb(u, n->s);
-        }
-        return 1;
-    } else {
-        return 0;
-    }
-}
-
 int occupied_rb(Tree * t, RBNode * r) {
     if (r == t->nil) {
         return 0;
@@ -526,5 +476,6 @@ void free_rb(Tree * t) {
         return;
     }
     free_node_rb(t, t->root);
+    free(t->nil);
     free(t);
 }

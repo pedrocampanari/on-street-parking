@@ -24,7 +24,6 @@ typedef struct {
 Tree *create_tree_rb(int type);
 RBNode * create_node_rb();
 RBNode *search_rb(Tree *t, Space * k);
-int remove_node_rb(Tree * t, Tree * u, RBNode * n);
 void delete_fixup_rb(Tree * t, RBNode * x);
 void transplant_rb(Tree * t, RBNode * u, RBNode *v);
 void delete_rb(Tree * t, RBNode * z);
