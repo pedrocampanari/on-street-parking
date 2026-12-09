@@ -31,5 +31,5 @@ int delete_one_ll(List * l, int k);
 void free_ll(List * l);
 void free_node(Node * n);
 void print_ll(List * l);
-
+Vehicle * delete_one_wl(List * l);
 #endif

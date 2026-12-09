@@ -145,3 +145,24 @@ void print_ll(List * l) {
         n = n->next;
     }
 }
+
+
+Vehicle * delete_one_wl(List * l) {
+    if (l == NULL || l->start == NULL) {
+        return NULL;
+    }
+
+    Node * n = l->start;
+    Vehicle * v = n->vehicle;
+
+    l->start = n->next;
+   
+    if (l->start == NULL) {
+        l->lastest = NULL;
+    }
+
+    l->size--;
+    free(n);
+
+    return v;
+}

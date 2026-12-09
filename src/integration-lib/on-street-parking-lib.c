@@ -68,6 +68,27 @@ int first_allocation()
     return 0;
 }
 
+void query_wl() {
+    while (waiting_list->list->size != 0) {
+        Vehicle * v = waiting_list->list->start->vehicle;
+        if (query_space_rb(available_parking_spaces, v) == NULL) {
+            printf("\nNenhuma vaga disponível para fila de espera\n");
+            return;
+        }
+
+        printf("\nExiste uma vaga para o veículo %d, que aguarda na fila.", v->id);
+        printf("\nQuer estacionar?\n");
+        vehicle_print(v);
+
+        if (confirm() == 0) {
+            return;
+        }
+
+        delete_one_wl(waiting_list->list);
+        searchForSpace(available_parking_spaces, sections_of_the_road, v, waiting_list);
+    }   
+}
+
 void park_vehicle()
 {
     // Condicao de primeira alocacao
@@ -119,7 +140,6 @@ void park_vehicle()
 
     status();
 
-    // print_ht(vehicles_list);
 }
 
 void leaving_park()
@@ -165,7 +185,7 @@ void leaving_park()
         merge_space_rb(available_parking_spaces, sections_of_the_road, s);
     }
     printf("\n===================================================\n");
-
+    query_wl();
     status();
 }
 
