@@ -162,7 +162,7 @@ void leaving_park()
     if (s != NULL)
     {
         s->v = NULL;
-        insertion_rb(available_parking_spaces, s);
+        merge_space_rb(available_parking_spaces, sections_of_the_road, s);
     }
     printf("\n===================================================\n");
 

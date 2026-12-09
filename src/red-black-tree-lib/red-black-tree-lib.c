@@ -136,6 +136,54 @@ void insertion_rb(Tree * t, Space * s) {
     t->n++;
 }
 
+void merge_space_rb(Tree * t, Tree * u, Space * s) {
+    s->v = NULL;
+    RBNode * sucessor = query_space3_rb(u, s->pos);
+    if (sucessor != NULL && sucessor->s->v == NULL) {
+        Space * right = sucessor->s;
+        RBNode * node = search_rb(t, right);
+
+        if (node != NULL) {
+            delete_rb(t, node);
+        }
+        delete_rb(u, sucessor);
+        s->size += right->size;
+        free(right);
+    }
+
+    RBNode * antecessor = query_space2_rb(u, s->pos);
+    if (antecessor != NULL && antecessor->s->v == NULL) {
+        Space * left = antecessor->s;
+        RBNode * node = search_rb(t, left);
+
+        if (node != NULL) {
+            delete_rb(t, node);
+        }
+        delete_rb(u, antecessor);
+
+        s->pos = left->pos;
+        s->size += left->size;
+        free(left);
+    }
+
+    insertion_rb(t, s);
+}
+
+RBNode * query_space3_rb (Tree * t, int pos) {
+    RBNode * s = NULL;
+    RBNode * r = t->root;
+
+    while (r != t->nil) {
+        if (r->s->pos > pos) {
+            s = r;
+            r = r->left;
+        } else {
+            r = r->right;
+        }
+    }
+    return s;
+}
+
 RBNode * query_space2_rb (Tree * t, int pos) {
     RBNode * s = NULL;
     RBNode * r = t->root;
@@ -303,6 +351,7 @@ void delete_rb(Tree * t, RBNode * z) {
     if (ycolor == BLACK) {
         delete_fixup_rb(t, x);
     }
+    t->n--;
     free(z);
 }
 
