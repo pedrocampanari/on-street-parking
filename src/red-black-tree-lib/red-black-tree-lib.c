@@ -507,3 +507,24 @@ void inOrderPrint(Tree * t, RBNode * r) {
     }
     inOrderPrint(t, r->right);    
 }
+
+void free_node_rb(Tree * t, RBNode * r) {
+    if (r == t->nil) {
+        return;
+    }
+    free_node_rb(t, r->left);
+    free_node_rb(t, r->right);
+
+    if (t->type == 1) {
+        free(r->s);
+    }
+    free(r);
+}
+
+void free_rb(Tree * t) {
+    if (t == NULL) {
+        return;
+    }
+    free_node_rb(t, t->root);
+    free(t);
+}

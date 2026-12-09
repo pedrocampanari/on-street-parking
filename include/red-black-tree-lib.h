@@ -41,4 +41,6 @@ void merge_space_rb(Tree * t, Tree * u, Space * s);
 void searchForSpace(Tree *t, Tree*u, Vehicle *v, WaitingList * wl);
 void inOrderPrint(Tree * t, RBNode * r);
 void print_rb(Tree  * t, RBNode * r, int i);
+void free_node_rb(Tree * t, RBNode * r);
+void free_rb(Tree * t);
 #endif

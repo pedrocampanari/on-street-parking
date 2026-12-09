@@ -128,7 +128,7 @@ void park_vehicle()
             do
             {
                 printf("Por-favor, informe um ID diferente: ");
-                scanf("%d", &v->id); // ISSO ta dando pau
+                scanf("%d", &v->id); 
                 i++;
             } while (insert_ht(vehicles_list, v) != 201 && i < 2);
         }
@@ -210,8 +210,8 @@ int confirm()
 
 void free_up_memory()
 {
-    free(available_parking_spaces);
-    free(sections_of_the_road);
+    free_rb(available_parking_spaces);
+    free_rb(sections_of_the_road);
     free_ht(vehicles_list);
     free_ll(waiting_list->list);
     free(waiting_list);
