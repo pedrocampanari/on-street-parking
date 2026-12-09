@@ -1,6 +1,6 @@
 #include "hash-table-lib.h"
 #include "red-black-tree-lib.h"
-#include "on-parking-street-lib.h"
+#include "on-street-parking-lib.h"
 #include "structures-lib.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -8,7 +8,8 @@
 
 
 
-float track_length, capacity;
+int track_length;
+float capacity;
 Tree * available_parking_spaces = NULL;
 Tree * sections_of_the_road = NULL;
 HashTable * vehicles_list = NULL;
@@ -16,9 +17,9 @@ WaitingList * waiting_list = NULL;
 
 
 void status() {
-    capacity = occupied_rb(sections_of_the_road, sections_of_the_road->root)/track_length * 100;
+    capacity = occupied_rb(sections_of_the_road, sections_of_the_road->root) * 100.0f / track_length;
     printf("\n===================================================\n"); 
-    printf("\nVia: %.2f m\tOcupação: %.2f %%\n", track_length, capacity);
+    printf("\nVia: %.2f m\tOcupação: %.2f %%\n", track_length / 100.0, capacity);
     inOrderPrint(sections_of_the_road, sections_of_the_road->root);
     printf("\n\nÁRVORE DE VAGAS LIVRES: \n");
     printTreeRB(available_parking_spaces, available_parking_spaces->root, 0);
@@ -56,7 +57,7 @@ int first_allocation() {
             return 1;
         }
 
-        Space * s = create_space(track_length);
+        Space * s = create_space(0, track_length);
         insertion_rb(sections_of_the_road, s);
         insertion_rb(available_parking_spaces, s);
 
@@ -79,7 +80,7 @@ void park_vehicle() {
     }
 
     if (v->size > track_length) {
-        printf("ERR: veículo de %.2f m é maior que a via, recusado\n", v->size);
+        printf("ERR: veículo de %.2f m é maior que a via, recusado\n", v->size / 100.0);
         free(v);
         return;
     }
@@ -193,8 +194,9 @@ void list_options() {
 }
 
 void start_application() {
+    double m;
     printf("Comprimento M da via: ");
-    scanf("%f", &track_length);
-
+    scanf("%lf", &m);
+    track_length = m_to_cm(m);
 }
 

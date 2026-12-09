@@ -13,7 +13,7 @@ Tabela Hash: encadeamento separado, h(k) k mod m, m primo.
 
 #include <stdio.h>
 #include <stdlib.h>
-#include "on-parking-street-lib.h"
+#include "on-street-parking-lib.h"
 
 int main(){
     char opt;

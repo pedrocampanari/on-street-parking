@@ -8,7 +8,7 @@ DEBUG = $(SRC)/debug
 LLL = linked-list-lib
 HTL = hash-table-lib
 RBTL = red-black-tree-lib
-OPSL = on-parking-street-lib
+OPSL = on-street-parking-lib
 SL = structures-lib
 
 _IL = integration-lib
@@ -19,11 +19,11 @@ _OPSL = $(SRC)/$(_IL)
 _SL = $(SRC)/$(_IL)
 
 MAIN = main
-EXEC_NAME = on-parking-street
+EXEC_NAME = on-street-parking
 
 
 CC = gcc
-ARGS = -Wall -Wextra -pedantic 
+ARGS = -Wall -Wextra -pedantic -fsanitize=address
 
 all: clean tads exec debug
 

@@ -29,7 +29,7 @@ void delete_fixup_rb(Tree * t, RBNode * x);
 void transplant_rb(Tree * t, RBNode * u, RBNode *v);
 void delete_rb(Tree * t, RBNode * z);
 RBNode * tree_sucessor(Tree * t, RBNode * z);
-float occupied_rb(Tree * t, RBNode * r);
+int occupied_rb(Tree * t, RBNode * r);
 void left_rot_rb(Tree *t, RBNode *x);
 void right_rot_rb(Tree *t, RBNode *y);
 void insertion_rb(Tree *t, Space * s);

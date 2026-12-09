@@ -22,7 +22,7 @@ Tree *create_tree_rb(int type) {
 RBNode * create_node_rb() {
     RBNode * n = (RBNode *) malloc (sizeof (RBNode));
     if (n == NULL) {
-        printf("ERR: Erro ao criar n'o - 'create_node_rb'\n");
+        printf("ERR: Erro ao criar nó - 'create_node_rb'\n");
         return NULL;
     }
 
@@ -58,23 +58,13 @@ void insertion_rb(Tree * t, Space * s) {
     RBNode *y = t->nil;
     RBNode *x = t->root;
 
-    float z_id, y_id, x_id;
+    int z_id, y_id, x_id;
 
-    z_id = (!t->type) ? (z->s->size) : ((int) (z->s->id));
-
-    if(y->s != NULL && x->s != NULL) {
-        y_id = y->s->size;
-        x_id = z->s->size;
-
-        if(t->type != 0) {
-            y_id = (int) y->s->id;
-            x_id = (int) x->s->id;
-        }
-    }
+    z_id = (!t->type) ? (z->s->size) : (z->s->pos);
 
     while (x != t->nil) {
         y = x;
-        x_id = (t->type) ? ((int)(x->s->id)): x->s->size;
+        x_id = (t->type) ? (x->s->pos): x->s->size;
         if (z_id < x_id) {
             x = x->left;
         } else {
@@ -86,7 +76,7 @@ void insertion_rb(Tree * t, Space * s) {
     if (y == t->nil) {
         t->root = z; 
     } else {
-        y_id = (t->type) ? ((int)(y->s->id)): y->s->size;
+        y_id = (t->type) ? y->s->pos : y->s->size;
         if (z_id < y_id) {
             y->left = z;
         } else {
@@ -163,7 +153,7 @@ void searchForSpace(Tree * t, Tree * u, Vehicle * v, WaitingList * wl) {
         return;
     }
 
-    float leftover = n->s->size - v->size;
+    int leftover = n->s->size - v->size;
 
     n->s->v = v;
     v->space = n->s;
@@ -171,8 +161,8 @@ void searchForSpace(Tree * t, Tree * u, Vehicle * v, WaitingList * wl) {
 
     delete_rb(t, n);
 
-    if (leftover > 0.01) {
-        Space * s = create_space(leftover);
+    if (leftover > 0) {
+        Space * s = create_space(n->s->pos + v->size, leftover);
         insertion_rb(t, s);
         insertion_rb(u, s);
 
@@ -373,7 +363,7 @@ int coalescing_rb (Tree * t, RBNode * r) {
         if (r->father->s->v == NULL && r->s->v == NULL) {
             RBNode * f = r->father;
 
-            float size = r->s->size + f->s->size;
+            int size = r->s->size + f->s->size;
             int id = (r->s->id < f->s->id) ? r->s->id : f->s->id;
             delete_rb(t, r);
             
@@ -382,7 +372,8 @@ int coalescing_rb (Tree * t, RBNode * r) {
                 f->s->size = size;
                 f->s->id = id;
             } else {
-                Space * s = create_space(size);
+                int pos = (r->s->pos < f->s->pos) ? r->s->pos : f->s->pos;
+                Space * s = create_space(pos, size);
                 s->id = id;
                 s->v = NULL;
 
@@ -411,7 +402,7 @@ int remove_node_rb(Tree * t, Tree * u, RBNode * n) {
     }
 }
 
-float occupied_rb(Tree * t, RBNode * r) {
+int occupied_rb(Tree * t, RBNode * r) {
     if (r == t->nil) {
         return 0;
     }
@@ -429,7 +420,7 @@ void printTreeRB(Tree  * t, RBNode * r, int i) {
     for (int j = 0; j < i; j++) {
         printf("\t");
     }
-    printf("%.2f (%c)\n", r->s->size, r->color == RED ? 'R' : 'B');
+    printf("%.2f (%c)\n", r->s->size/100.0, r->color == RED ? 'R' : 'B');
     printTreeRB(t, r->left, i + 1);
 }
 
@@ -440,9 +431,9 @@ void inOrderPrint(Tree * t, RBNode * r) {
     inOrderPrint(t, r->left);    
     if (r->s != NULL) {
         if (r->s->v == NULL) {
-            printf("[%s %.2f]","livre", r->s->size);
+            printf("[%s %.2f]","livre", r->s->size/100.0);
         } else  { 
-            printf("[%d %.2f]", r->s->v->id, r->s->size);
+            printf("[%d %.2f]", r->s->v->id, r->s->size/100.0);
         }
     }
     inOrderPrint(t, r->right);    
