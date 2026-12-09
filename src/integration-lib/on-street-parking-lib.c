@@ -5,20 +5,17 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-
-
-
 int track_length;
 float capacity;
-Tree * available_parking_spaces = NULL;
-Tree * sections_of_the_road = NULL;
-HashTable * vehicles_list = NULL;
-WaitingList * waiting_list = NULL;
+Tree *available_parking_spaces = NULL;
+Tree *sections_of_the_road = NULL;
+HashTable *vehicles_list = NULL;
+WaitingList *waiting_list = NULL;
 
-
-void status() {
+void status()
+{
     capacity = occupied_rb(sections_of_the_road, sections_of_the_road->root) * 100.0f / track_length;
-    printf("\n===================================================\n"); 
+    printf("\n===================================================\n");
     printf("\nVia: %.2f m\tOcupação: %.2f %%\n", track_length / 100.0, capacity);
     inOrderPrint(sections_of_the_road, sections_of_the_road->root);
     printf("\n\nÁRVORE DE VAGAS LIVRES: \n");
@@ -29,35 +26,40 @@ void status() {
     printf("\n");
 }
 
-
-int first_allocation() {
-    if (available_parking_spaces == NULL && sections_of_the_road == NULL && vehicles_list == NULL) {
+int first_allocation()
+{
+    if (available_parking_spaces == NULL && sections_of_the_road == NULL && vehicles_list == NULL)
+    {
         int initial_size = 1;
         available_parking_spaces = create_tree_rb(0);
         sections_of_the_road = create_tree_rb(1);
         vehicles_list = create_ht(initial_size);
         waiting_list = create_wl();
 
-        if (available_parking_spaces == NULL) {
+        if (available_parking_spaces == NULL)
+        {
             printf("ERR: falha ao alocar arvore 'avaliable_parking_spaces'\n");
             return 1;
         }
-        if (sections_of_the_road == NULL) {
+        if (sections_of_the_road == NULL)
+        {
             printf("ERR: falha ao alocar arvore 'sections_of_the_road'\n");
             return 1;
         }
 
-        if (vehicles_list == NULL) {
+        if (vehicles_list == NULL)
+        {
             printf("ERR: falha ao alocar tabela hash 'vehicles_list'\n");
             return 1;
         }
 
-        if (waiting_list == NULL) {
+        if (waiting_list == NULL)
+        {
             printf("ERR: falha ao alocar tabela hash 'waiting_list'\n");
             return 1;
         }
 
-        Space * s = create_space(0, track_length);
+        Space *s = create_space(0, track_length);
         insertion_rb(sections_of_the_road, s);
         insertion_rb(available_parking_spaces, s);
 
@@ -66,58 +68,69 @@ int first_allocation() {
     return 0;
 }
 
-void park_vehicle() {
-    //Condicao de primeira alocacao
-    if (first_allocation()) {
+void park_vehicle()
+{
+    // Condicao de primeira alocacao
+    if (first_allocation())
+    {
         printf("ERR: Falha de alocacao fatal, encerrando programa...");
         exit(1);
     }
 
-    Vehicle * v;
+    Vehicle *v;
     v = create_vehicle_menu();
-    if (v == NULL) {
+    if (v == NULL)
+    {
         return;
     }
 
-    if (v->size > track_length) {
+    if (v->size > track_length)
+    {
         printf("ERR: veículo de %.2f m é maior que a via, recusado\n", v->size / 100.0);
         free(v);
         return;
     }
 
-    if (((float)(vehicles_list->n + 1)/(float)(vehicles_list->m))* 100 > 70) {
-        printf("\n===================================================\n"); 
+    if (((float)(vehicles_list->n + 1) / (float)(vehicles_list->m)) * 100 > 70)
+    {
+        printf("\n===================================================\n");
         printf("REDIMENSIONANDO TABELA HASH\n");
         vehicles_list = resize_ht(vehicles_list);
     }
 
     int statusCode = insert_ht(vehicles_list, v);
-    if (statusCode != 200) {
-        if (statusCode == 401) {
+    if (statusCode != 200)
+    {
+        if (statusCode == 401)
+        {
             int i = 0;
-            do {
+            do
+            {
                 printf("Por-favor, informe um ID diferente: ");
-                scanf("%d", &v->id); // ISSO ta dando pau 
+                scanf("%d", &v->id); // ISSO ta dando pau
                 i++;
-            } while (insert_ht(vehicles_list, v) != 201 && i < 2); 
+            } while (insert_ht(vehicles_list, v) != 201 && i < 2);
         }
     }
 
-    searchForSpace(available_parking_spaces, sections_of_the_road, v, waiting_list); 
-    
-    printf("\n===================================================\n"); 
+    searchForSpace(available_parking_spaces, sections_of_the_road, v, waiting_list);
+
+    printf("\n===================================================\n");
 
     status();
 
-    //print_ht(vehicles_list);
+    // print_ht(vehicles_list);
 }
 
-void leaving_park() {
-    if (first_allocation()){
+void leaving_park()
+{
+    if (first_allocation())
+    {
         printf("ERR: Falha de alocacao fatal, encerrando programa...");
         exit(1);
     }
-    if (vehicles_list->n == 0) {
+    if (vehicles_list->n == 0)
+    {
         printf("ERR: Não foi possível remover, sem veículos registrados\n");
         return;
     }
@@ -125,42 +138,48 @@ void leaving_park() {
     int k;
     printf("\nInforme o ID do veículo desejado: ");
     scanf(" %d", &k);
-    
-    Vehicle * v = search_ht(vehicles_list, k);
-    if (v == NULL) {
+
+    Vehicle *v = search_ht(vehicles_list, k);
+    if (v == NULL)
+    {
         printf("ERR: Veículo %d não encontrado\n", k);
         return;
     }
 
-    Space * s = v->space;
+    Space *s = v->space;
 
-    if (s == NULL) {
+    if (s == NULL)
+    {
         printf("Veículo está na lista de espera\n");
-        return; 
-    }
-
-    if (delete_one_ht(vehicles_list, k) != 0) {
         return;
-    } 
-
-    if(s != NULL) {
-        s->v = NULL;
-        insertion_rb(available_parking_spaces, s);  
     }
-    printf("\n===================================================\n"); 
+
+    if (delete_one_ht(vehicles_list, k) != 0)
+    {
+        return;
+    }
+
+    if (s != NULL)
+    {
+        s->v = NULL;
+        insertion_rb(available_parking_spaces, s);
+    }
+    printf("\n===================================================\n");
 
     status();
-
 }
 
-int confirm() {
+int confirm()
+{
     int opt;
-    for (int i = 2; i >= 0; i--) {
+    for (int i = 2; i >= 0; i--)
+    {
         printf("\t 1. SIM\n");
         printf("\t 0. NÃO\n");
         printf("\nDigite uma opcao: ");
         scanf("%d", &opt);
-        if (!(opt == 0 || opt == 1)) {
+        if (!(opt == 0 || opt == 1))
+        {
             printf("\nERR: Opcao inv'alida, restam %d tentativas!\n", i);
             break;
         }
@@ -169,9 +188,8 @@ int confirm() {
     return 0;
 }
 
-
-
-void free_up_memory() {
+void free_up_memory()
+{
     free(available_parking_spaces);
     free(sections_of_the_road);
     free_ht(vehicles_list);
@@ -179,24 +197,28 @@ void free_up_memory() {
     free(waiting_list);
 }
 
-void clear_buffer() {
+void clear_buffer()
+{
     int c;
-    while ((c = fgetc(stdin)) != '\n' && c != EOF) {};
+    while ((c = fgetc(stdin)) != '\n' && c != EOF)
+    {
+    };
 }
-void list_options() {
-    printf("\n===================================================\n"); 
-    printf("\n\tOPERAÇÕES: \n"); 
-    printf("\t1. Estacionamento de Veículo\n"); 
-    printf("\t2. Saída de Veículo\n"); 
-    printf("\t3. Encerrar programa\n"); 
-    printf("\n===================================================\n"); 
+void list_options()
+{
+    printf("\n===================================================\n");
+    printf("\n\tOPERAÇÕES: \n");
+    printf("\t1. Estacionamento de Veículo\n");
+    printf("\t2. Saída de Veículo\n");
+    printf("\t3. Encerrar programa\n");
+    printf("\n===================================================\n");
     printf("Digite uma opção: ");
 }
 
-void start_application() {
+void start_application()
+{
     double m;
     printf("Comprimento M da via: ");
     scanf("%lf", &m);
     track_length = m_to_cm(m);
 }
-

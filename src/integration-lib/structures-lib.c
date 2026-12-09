@@ -8,6 +8,7 @@ Vehicle * create_vehicle() {
     if (v == NULL) {
         return NULL;
     }
+    v->space = NULL;
     return (v == NULL)? NULL: v;
 }
 
