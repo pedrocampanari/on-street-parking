@@ -138,26 +138,29 @@ void insertion_rb(Tree * t, Space * s) {
 
 }
 
-RBNode * querySpace(Tree * t, RBNode *r, Vehicle *v) {
+RBNode * querySpace(Tree * t, Vehicle *v) {
+    RBNode * s = NULL;
+    RBNode * r = t->root;
+
     if (r == t->nil){
         return NULL;
     }
 
-    RBNode * n = querySpace(t, r->left, v);
-    if (n != NULL) {
-        return n;
+    while (r != t->nil) {
+        if (r->s->size >= v->size) {
+            s = r;
+            r = r->left;
+        } else {
+            r = r->right;
+        }
     }
 
-    if (r->s != NULL && r->s->v == NULL && r->s->size >= v->size) {
-        return r;
-    }
-
-    return querySpace(t, r->right, v);
+    return s;
 }
 
 void searchForSpace(Tree * t, Tree * u, Vehicle * v, WaitingList * wl) {
     
-    RBNode * n = querySpace(t, t->root, v);
+    RBNode * n = querySpace(t, v);
     if (n == NULL) {
         printf("\nERR: Nenhuma vaga disponivel, adicionando na lista de espera!\n");
         add_ll(wl->list, v);

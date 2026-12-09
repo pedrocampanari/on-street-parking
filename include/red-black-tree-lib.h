@@ -34,7 +34,7 @@ int occupied_rb(Tree * t, RBNode * r);
 void left_rot_rb(Tree *t, RBNode *x);
 void right_rot_rb(Tree *t, RBNode *y);
 void insertion_rb(Tree *t, Space * s);
-RBNode * querySpace(Tree * t, RBNode *r, Vehicle *v);
+RBNode * querySpace(Tree * t, Vehicle *v);
 void searchForSpace(Tree *t, Tree*u, Vehicle *v, WaitingList * wl);
 void inOrderPrint(Tree * t, RBNode * r);
 void print_rb(Tree  * t, RBNode * r, int i);
