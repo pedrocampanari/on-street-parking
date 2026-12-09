@@ -212,6 +212,7 @@ void free_up_memory()
 {
     free_rb(available_parking_spaces);
     free_rb(sections_of_the_road);
+    free_vehicles_ht(vehicles_list);
     free_ht(vehicles_list);
     free_ll(waiting_list->list);
     free(waiting_list);

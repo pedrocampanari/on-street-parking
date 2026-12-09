@@ -21,6 +21,7 @@ void print_ht(HashTable * ht);
 void print_hash_table_config(HashTable * ht);
 int delete_one_ht(HashTable * ht, int k);
 Vehicle * search_ht(HashTable * ht, int k);
+void free_vehicles_ht(HashTable * ht);
 void free_ht(HashTable * ht);
 
 #endif

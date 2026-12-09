@@ -168,6 +168,20 @@ int delete_one_ht(HashTable * ht, int k) {
     return 0;
 }
 
+void free_vehicles_ht(HashTable * ht) {
+    if (ht == NULL) {
+        return;
+    }
+
+    for (int i = 0; i < ht->m; i++) {
+        Node * n = ht->b[i]->list->start;
+        while (n != NULL) {
+            free (n->vehicle);
+            n = n->next;
+        }
+    }
+}
+
 void free_ht(HashTable * ht){
     if (ht == NULL) {
         return;

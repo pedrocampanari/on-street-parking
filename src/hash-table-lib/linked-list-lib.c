@@ -123,6 +123,7 @@ void free_node(Node * n) {
     if (n == NULL) {
         return;
     }
+    
     free_node(n->next);
     free(n);
 }
