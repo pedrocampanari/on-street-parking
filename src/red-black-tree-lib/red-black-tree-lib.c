@@ -35,6 +35,23 @@ RBNode * create_node_rb() {
     return n;
 }
 
+int compare_rb(Tree * t, Space * p, Space * n) {
+    if (t->type == 0 && p->size != n->size) {
+        if (p->size < n->size) {
+            return -1;
+        }
+        return 1;
+    }
+
+    if (p->pos != n->pos) {
+        if (p->pos < n->pos) {
+            return -1;
+        }
+        return 1;
+    }
+    return 0;
+}
+
 void insertion_rb(Tree * t, Space * s) {
     if (t == NULL){
         printf("ERR: Arvore nula\n");
@@ -58,14 +75,11 @@ void insertion_rb(Tree * t, Space * s) {
     RBNode *y = t->nil;
     RBNode *x = t->root;
 
-    int z_id, y_id, x_id;
 
-    z_id = (!t->type) ? (z->s->size) : (z->s->pos);
 
     while (x != t->nil) {
         y = x;
-        x_id = (t->type) ? (x->s->pos): x->s->size;
-        if (z_id < x_id) {
+        if (compare_rb(t, z->s, x->s) < 0) {
             x = x->left;
         } else {
             x = x->right;
@@ -76,8 +90,7 @@ void insertion_rb(Tree * t, Space * s) {
     if (y == t->nil) {
         t->root = z; 
     } else {
-        y_id = (t->type) ? y->s->pos : y->s->size;
-        if (z_id < y_id) {
+        if (compare_rb(t, z->s, y->s) < 0) {
             y->left = z;
         } else {
             y->right = z;
@@ -162,7 +175,7 @@ void searchForSpace(Tree * t, Tree * u, Vehicle * v, WaitingList * wl) {
     delete_rb(t, n);
 
     if (leftover > 0) {
-        Space * s = create_space(n->s->pos + v->size, leftover);
+        Space * s = create_space(v->space->pos + v->size, leftover);
         insertion_rb(t, s);
         insertion_rb(u, s);
 
@@ -171,30 +184,21 @@ void searchForSpace(Tree * t, Tree * u, Vehicle * v, WaitingList * wl) {
     printf("\nGOOD: Veículo estacionado.\n");
 }
 
-RBNode *search_rb(Tree *t, float k, int v) {
-    RBNode *x = t->root;
+RBNode *search_rb(Tree *t, Space * k) {
+    RBNode * x = t->root;
 
     while (x != t->nil ) {
-        float x_id;
-        if (v) {
-            if (x->s->v != NULL) {
-                x_id = x->s->v->id;
-            }
-        } else {
-            x_id = (t->type)? (int)(x->s->id):(x->s->size);
-        }
-
-        if (k == x_id) {
+        int compare = compare_rb(t, k, x->s);
+        if (compare == 0) {
             return x;
         }
 
-        if (x == t->nil) {
-            return NULL;
+        if (compare < 0) {
+            x = x->left;
+        } else {
+            x = x->right;
         }
-
-        x = (k < x_id) ? x->left : x->right;
     }
-    
     return NULL;
 }
 
@@ -411,17 +415,17 @@ int occupied_rb(Tree * t, RBNode * r) {
     return a + occupied_rb(t, r->left) + occupied_rb(t, r->right);
 }
 
-void printTreeRB(Tree  * t, RBNode * r, int i) {
+void print_rb(Tree  * t, RBNode * r, int i) {
     if (r == t->nil) {
         return;
     }
 
-    printTreeRB(t, r->right, i + 1); 
+    print_rb(t, r->right, i + 1); 
     for (int j = 0; j < i; j++) {
         printf("\t");
     }
-    printf("%.2f (%c)\n", r->s->size/100.0, r->color == RED ? 'R' : 'B');
-    printTreeRB(t, r->left, i + 1);
+    printf("%.2f (%.2f) (%c)\n", r->s->size/100.0, r->s->pos/100.0, r->color == RED ? 'R' : 'B');
+    print_rb(t, r->left, i + 1);
 }
 
 void inOrderPrint(Tree * t, RBNode * r) {

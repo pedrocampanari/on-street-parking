@@ -22,7 +22,7 @@ void status() {
     printf("\nVia: %.2f m\tOcupação: %.2f %%\n", track_length / 100.0, capacity);
     inOrderPrint(sections_of_the_road, sections_of_the_road->root);
     printf("\n\nÁRVORE DE VAGAS LIVRES: \n");
-    printTreeRB(available_parking_spaces, available_parking_spaces->root, 0);
+    print_rb(available_parking_spaces, available_parking_spaces->root, 0);
     print_ht(vehicles_list);
     printf("\nFILA DE ESPERA: ");
     print_ll(waiting_list->list);
